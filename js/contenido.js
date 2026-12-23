@@ -45,6 +45,18 @@ window.CONTENIDO = {
     carta: "", // enlace a la carta, puede ser un PDF
   },
 
+  // Las seis botellas de la portada y de la barra, en orden. Sin imagen sale un dibujo propio.
+  // Para usar la botella de la marca, sube su foto oficial con fondo transparente
+  // y pon la ruta: imagen: "img/botellas/seagrams.webp"
+  botellas: [
+    { marca: "Seagram's", imagen: "" },
+    { marca: "Barceló", imagen: "" },
+    { marca: "Ballantine's", imagen: "" },
+    { marca: "Absolut", imagen: "" },
+    { marca: "Beefeater", imagen: "" },
+    { marca: "Havana Club", imagen: "" },
+  ],
+
   // Enlaces de la sección "Para llevar". Sin url, salen como pendientes.
   extras: { merch: "", pegatinas: "", prensa: "" },
 

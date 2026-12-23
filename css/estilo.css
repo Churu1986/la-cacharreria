@@ -34,9 +34,8 @@ button { cursor: pointer; }
 @keyframes persiana { to { transform: translateY(-101%); visibility: hidden; } }
 
 /* Cabecera */
-.cabecera .logo { color: inherit; }
 .cabecera { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px 10px; }
-.insta { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: inherit; font-weight: 600; text-decoration: none; }
+.insta { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: inherit; font-weight: 600; text-decoration: none; }
 .insta svg { width: 28px; fill: none; stroke: currentColor; stroke-width: 2; }
 .insta:hover svg { animation: vaiven .5s infinite; }
 .modos { display: flex; border: 2px solid currentColor; }
@@ -51,11 +50,18 @@ button { cursor: pointer; }
 /* Portada: letras que bailan, lámpara, bola de espejos y la cuadrilla de la barra */
 .portada { --barra-alto: 200px; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr minmax(0, 480px); align-items: end; min-height: max(620px, min(800px, calc(100svh - 122px))); padding: 20px max(20px, calc(50% - 580px)) 36px; }
 .luces { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-.gigante { position: absolute; z-index: 2; inset: min(6.8vw, 92px) 0 auto; text-align: center; white-space: nowrap; color: var(--gigante); font-size: min(17.4vw, 250px); line-height: 1; letter-spacing: -.025em; transition: color .6s; user-select: none; }
-.letra { display: inline-block; animation: caer .9s calc(1.2s + var(--i) * 70ms) cubic-bezier(.3, 1.5, .5, 1) backwards; }
-.letra > span { display: inline-block; will-change: transform; }
+.gigante { position: absolute; z-index: 2; top: min(6.4vw, 84px); left: 50%; width: min(58vw, 820px); transform: translateX(-50%); color: var(--gigante); transition: color .6s; }
+.gigante svg { display: block; width: 100%; overflow: visible; fill: currentColor; }
+.letra { transform-box: fill-box; transform-origin: center; animation: caer .9s calc(1.2s + var(--i) * 60ms) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.letra path { transform-box: fill-box; transform-origin: center; }
+.linea { animation: entra-izq .8s calc(1.5s + var(--i) * 90ms) cubic-bezier(.3, 1.4, .5, 1) backwards, respira 3s calc(2.8s + var(--i) * 140ms) ease-in-out infinite; }
+.linea.der { animation-name: entra-der, respira-der; }
+@keyframes entra-izq { from { transform: translate(-90px, 60px); opacity: 0; } }
+@keyframes entra-der { from { transform: translate(90px, -60px); opacity: 0; } }
+@keyframes respira { 50% { transform: translate(-5px, 4px); } }
+@keyframes respira-der { 50% { transform: translate(5px, -4px); } }
 @keyframes caer { from { transform: translateY(-130%) rotate(-24deg); opacity: 0; } }
-.lampara { position: absolute; z-index: 3; top: -46px; left: calc(50% + min(22vw, 316px)); width: min(9.5vw, 135px); padding: 0; border: 0; background: none; transform-origin: 50% 0; animation: vaiven 3.4s ease-in-out infinite; }
+.lampara { position: absolute; z-index: 3; top: -46px; left: calc(50% + min(34vw, 470px)); width: min(11vw, 160px); padding: 0; border: 0; background: none; transform-origin: 50% 0; animation: vaiven 3.4s ease-in-out infinite; }
 .lampara svg { display: block; width: 100%; overflow: visible; }
 .lampara.golpe svg { animation: tiron .5s; }
 @keyframes vaiven { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
@@ -65,7 +71,7 @@ button { cursor: pointer; }
 .bombilla { fill: #FFD98A; stroke: #C97A10; stroke-width: 3; }
 .filamento { stroke: #C2560A; }
 [data-modo="noche"] .halo { opacity: 1; r: 150px; }
-.bola { position: absolute; z-index: 1; top: 0; left: calc(50% - min(37vw, 530px)); width: min(9.5vw, 130px); color: #F8EBD3; transform: translateY(-110%); transition: transform 1.1s cubic-bezier(.3, 1.4, .5, 1); }
+.bola { position: absolute; z-index: 1; top: 0; left: calc(50% - min(45vw, 630px)); width: min(11vw, 150px); color: #F8EBD3; transform: translateY(-110%); transition: transform 1.1s cubic-bezier(.3, 1.4, .5, 1); }
 [data-modo="noche"] .bola { transform: translateY(-34%); }
 .espejo { animation: destello 1.6s calc(var(--d) * 1s) infinite; }
 @keyframes destello { 50% { opacity: .25; } }
@@ -74,7 +80,7 @@ button { cursor: pointer; }
 .de-tarde { object-position: 50% 45%; }
 .de-noche, [data-modo="noche"] .de-tarde { opacity: 0; }
 [data-modo="noche"] .de-noche { opacity: 1; }
-.cuadrilla { position: absolute; z-index: 2; bottom: calc(var(--barra-alto) - 5px); left: max(12px, calc(50% - 600px)); width: min(43vw, 560px); display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; }
+.cuadrilla { position: absolute; z-index: 2; bottom: calc(var(--barra-alto) - 5px); left: max(12px, calc(50% - 600px)); width: min(43vw, 560px); display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; }
 .cuadrilla .objeto { padding: 0 2px; animation: asomar .7s calc(1.9s + var(--i) * 130ms) cubic-bezier(.3, 1.6, .5, 1) backwards; }
 @keyframes asomar { from { transform: translateY(120%) scale(.6); opacity: 0; } }
 .personaje { overflow: visible; }
@@ -174,11 +180,12 @@ button { cursor: pointer; }
 
 /* La barra que suena */
 .barra { background: var(--suave); }
-.objetos { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 18px solid #6B2F12; box-shadow: 0 4px 0 var(--ambar); }
+.objetos { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 18px solid #6B2F12; box-shadow: 0 4px 0 var(--ambar); }
 .objeto { border: 0; background: none; padding: 0 6px; display: flex; flex-direction: column; justify-content: flex-end; }
 .objeto svg { width: 100%; max-width: 170px; margin: auto auto 0; display: block; transform-origin: 50% 100%; }
 .objeto.golpe svg { animation: golpe .35s; }
 @keyframes golpe { 30% { transform: scale(1.07, .88); } 65% { transform: scale(.96, 1.06); } }
+.marcas { font: 400 clamp(1.3rem, 2.4vw, 1.9rem)/1.3 Gloock, Georgia, serif; margin-bottom: 34px; }
 .ritmo { margin: 34px 0 28px; display: grid; gap: 8px; }
 .fila { display: grid; grid-template-columns: 104px repeat(8, 1fr); gap: 8px; align-items: center; }
 .fila > span { font-weight: 500; }
@@ -227,13 +234,11 @@ button { cursor: pointer; }
 .cerrar { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border: 0; background: none; font-size: 2rem; line-height: 1; }
 
 @media (max-width: 900px) {
-  .cabecera .logo { width: 132px; }
   .cabecera { gap: 8px; padding-inline: 14px; }
-  .insta span { display: none; }
   .modos button { padding: 0 9px; }
   .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: calc(40vw + 200px) 16px 24px; }
-  .gigante { inset: 21vw 0 auto; }
-  .lampara { left: 69vw; top: -10px; width: 21vw; }
+  .gigante { top: 25vw; width: min(86vw, 500px); }
+  .lampara { left: 70vw; top: -34px; width: 19vw; }
   .bola { width: 14vw; }
   .cuadrilla { top: calc(40vw + 24px); bottom: auto; left: 10px; right: 10px; width: auto; height: 172px; }
   .cuadrilla svg { max-height: 165px; }

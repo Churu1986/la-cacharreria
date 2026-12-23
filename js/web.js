@@ -226,19 +226,22 @@
   }
 
   const trazo = 'stroke="var(--tinta)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+  /* Botellas dibujadas para el pub. No imitan ninguna marca: las oficiales entran por C.botellas. */
   const CACHARROS = [
-    { nombre: "Coctelera", cara: [70, 92], suena: (t) => tono(t, { de: 150, a: 42, dura: .32, vol: .8 }),
-      svg: `<path d="M44 58h52l-8 78H52z" fill="#C9BBA6" ${trazo}/><path d="M48 58q2-28 22-28t22 28z" fill="#E9DECB" ${trazo}/><path d="M60 14h20v18H60z" fill="#C9BBA6" ${trazo}/>` },
-    { nombre: "Vaso", cara: [70, 108], suena: (t) => { ruido(t, { corte: 1400, dura: .17, vol: .5 }); tono(t, { de: 210, a: 150, dura: .1, vol: .3, tipo: "triangle" }); },
-      svg: `<path d="M34 90h72l-5 46H39z" fill="#F2A516"/><path d="M28 56h84l-11 80H39z" fill="#F8EBD3" fill-opacity=".3" ${trazo}/><path d="M42 68l20-7 7 19-20 7zM76 74l18-9 9 17-18 9z" fill="#F8EBD3" ${trazo}/>` },
-    { nombre: "Hielo", cara: [70, 110], suena: (t) => ruido(t, { corte: 7000, dura: .06, vol: .35 }),
-      svg: `<path d="M32 82l20-22 22 18-18 22zM66 62l26-10 10 24-26 10z" fill="#F8EBD3" ${trazo}/><path d="M20 90h100l-14 46H34z" fill="#7A3412" ${trazo}/><path d="M20 90q-12 8-4 20M120 90q12 8 4 20" fill="none" ${trazo}/>` },
-    { nombre: "Copa", cara: [68, 62], suena: (t) => { tono(t, { de: 830, dura: .3, vol: .16, tipo: "square" }); tono(t, { de: 1245, dura: .22, vol: .1, tipo: "square" }); },
-      svg: `<path d="M34 58h72q0 36-36 40-36-4-36-40z" fill="#F2A516"/><path d="M38 24h64q18 66-32 74-50-8-32-74z" fill="none" ${trazo}/><path d="M70 98v36M46 136h48" ${trazo}/><circle cx="98" cy="30" r="17" fill="#FFD05E" ${trazo}/><path d="M98 13v34M81 30h34" stroke="#2B150A" stroke-width="3"/>` },
-    { nombre: "Botella", cara: [70, 98], suena: (t) => tono(t, { de: 392, a: 380, dura: .5, vol: .4 }),
-      svg: `<path d="M58 14h24v34q22 12 22 36v40q0 12-12 12H48q-12 0-12-12V84q0-24 22-36z" fill="#A34714" ${trazo}/><path d="M36 80h68v40H36z" fill="#F8EBD3" ${trazo}/><path d="M56 6h28v14H56z" fill="#F2A516" ${trazo}/>` },
+    { nombre: "Ginebra", cara: [70, 88], suena: (t) => tono(t, { de: 150, a: 42, dura: .32, vol: .8 }),
+      svg: `<path d="M60 18h20v24q34 12 34 48 0 46-44 46T26 90q0-36 34-48z" fill="#7FA06A" ${trazo}/><path d="M57 4h26v16H57z" fill="#6B2F12" ${trazo}/><circle cx="70" cy="92" r="29" fill="#F8EBD3" ${trazo}/><path d="M70 58q-16-2-20-14 14 0 20 14 6-14 20-14-4 12-20 14z" fill="#3F6237"/>` },
+    { nombre: "Ron dorado", cara: [70, 92], suena: (t) => { ruido(t, { corte: 1400, dura: .17, vol: .5 }); tono(t, { de: 210, a: 150, dura: .1, vol: .3, tipo: "triangle" }); },
+      svg: `<path d="M59 18h22l3 26q28 24 26 92H30q-2-68 26-92z" fill="#E08A1E" ${trazo}/><path d="M56 4h28v16H56z" fill="#F8EBD3" ${trazo}/><path d="M38 116a32 36 0 0 1 64 0z" fill="#F8EBD3" ${trazo}/><path d="M70 70v-14M54 74l-7-10M86 74l7-10" ${trazo}/>` },
+    { nombre: "Whisky", cara: [70, 100], suena: (t) => ruido(t, { corte: 7000, dura: .06, vol: .35 }),
+      svg: `<path d="M56 34h28v18h26l10 14v56l-10 14H30l-10-14V66l10-14h26z" fill="#B4531A" ${trazo}/><circle cx="70" cy="20" r="15" fill="#6B2F12" ${trazo}/><path d="M34 82h72v38H34z" fill="#F8EBD3" ${trazo}/><path d="M34 66h72" ${trazo}/>` },
+    { nombre: "Vodka", cara: [70, 92], suena: (t) => { tono(t, { de: 830, dura: .3, vol: .16, tipo: "square" }); tono(t, { de: 1245, dura: .22, vol: .1, tipo: "square" }); },
+      svg: `<path d="M60 18h20l6 24 24 30-8 64H38l-8-64 24-30z" fill="#9C8ADB" ${trazo}/><path d="M54 42h32M30 72h80M54 42l16 30 16-30M38 136l-8-64 40 0" fill="none" stroke="#F8EBD3" stroke-width="3" stroke-linejoin="round"/><path d="M57 4h26v16H57z" fill="#F2A516" ${trazo}/><path d="M40 78h60l-4 36H44z" fill="#F8EBD3" ${trazo}/>` },
+    { nombre: "Ginebra seca", cara: [70, 96], suena: (t) => tono(t, { de: 392, a: 380, dura: .5, vol: .4 }),
+      svg: `<path d="M62 18h16l28 118H34z" fill="#2F8C86" ${trazo}/><path d="M58 4h24v16H58z" fill="#F8EBD3" ${trazo}/><path d="M49 74h42l10 42H39z" fill="#F8EBD3" ${trazo}/><path d="M57 60a13 12 0 0 1 26 0z" fill="#F2A516" ${trazo}/>` },
+    { nombre: "Ron añejo", cara: [70, 100], suena: (t) => { tono(t, { de: 90, a: 70, dura: .28, vol: .5, tipo: "triangle" }); ruido(t, { corte: 3000, dura: .1, vol: .15 }); },
+      svg: `<path d="M61 16h18v42q24 4 24 26v40q0 12-12 12H49q-12 0-12-12V84q0-22 24-26z" fill="#6E1F2B" ${trazo}/><path d="M57 2h26v16H57z" fill="#F2A516" ${trazo}/><path d="M37 84h66v34H37z" fill="#F8EBD3" ${trazo}/><path d="M74 62a9 9 0 1 0 4 14 8 8 0 0 1-4-14z" fill="#F2A516"/>` },
   ];
-  /* Cada cacharro es un personaje: cuerpo, cara, brazos y pies. */
+  /* Cada botella es un personaje: cuerpo, cara, brazos y pies. */
   const dibujar = (c) => {
     const [x, y] = c.cara;
     const ojo = (cx) => `<circle cx="${cx}" cy="${y}" r="9.5" fill="#FFFDF6" stroke="#2B150A" stroke-width="3"/><circle class="pupila" cx="${cx}" cy="${y}" r="4.5" fill="#2B150A"/>`;
@@ -249,14 +252,23 @@
   };
   function saltar(n) { n.classList.remove("golpe"); void n.offsetWidth; n.classList.add("golpe"); }
 
+  $("marcas").textContent = C.botellas.map((b) => b.marca).join(" · ");
   const PASOS = 8;
-  let patron = [[1, 0, 0, 0, 1, 0, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0]];
+  let patron = [[1, 0, 0, 0, 1, 0, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1]];
   const objetos = [], casillas = [];
   CACHARROS.forEach((c, f) => {
     const crear = (donde) => {
       const b = el("button", { type: "button", className: "objeto", innerHTML: dibujar(c) });
       b.style.setProperty("--i", f);
-      b.setAttribute("aria-label", "Tocar: " + c.nombre);
+      const { marca, imagen } = C.botellas[f] || {};
+      if (imagen) { // foto oficial: se mueve entera, sin cara ni retoques
+        const foto = document.createElementNS("http://www.w3.org/2000/svg", "image");
+        Object.entries({ href: imagen, x: 15, y: 0, width: 110, height: 172, preserveAspectRatio: "xMidYMax meet" }).forEach(([k, v]) => foto.setAttribute(k, v));
+        const cuerpo = b.querySelector(".cuerpo");
+        cuerpo.replaceChildren(foto);
+        b.querySelector("svg").replaceChildren(cuerpo);
+      }
+      b.setAttribute("aria-label", "Tocar: " + (imagen ? marca : c.nombre));
       b.addEventListener("click", () => { c.suena(ctx().currentTime); saltar(b); });
       $(donde).append(b);
       return b;
@@ -264,7 +276,7 @@
     crear("cuadrilla");
     objetos.push(crear("objetos"));
 
-    const fila = el("div", { className: "fila" }, el("span", { textContent: c.nombre }));
+    const fila = el("div", { className: "fila" }, el("span", { textContent: C.botellas[f]?.imagen ? C.botellas[f].marca : c.nombre }));
     casillas.push(Array.from({ length: PASOS }, (_, p) => {
       const k = el("button", { type: "button", className: "paso" });
       k.setAttribute("aria-label", `${c.nombre}, golpe ${p + 1}`);
@@ -307,7 +319,7 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden && reloj) parar(); });
   $("limpiar").addEventListener("click", () => { patron = patron.map((f) => f.map(() => 0)); pintarPatron(); });
   $("azar").addEventListener("click", () => {
-    const densidad = [.3, .25, .6, .2, .25];
+    const densidad = [.3, .25, .6, .2, .25, .2];
     patron = patron.map((f, i) => f.map((_, p) => (i === 0 && p === 0) || Math.random() < densidad[i] ? 1 : 0));
     pintarPatron();
   });
@@ -320,12 +332,7 @@
   });
 
   /* ---------- Portada en movimiento ---------- */
-  const letras = [...$("gigante").textContent].map((l, i) => {
-    const dentro = el("span", { textContent: l }), fuera = el("span", { className: "letra" }, dentro);
-    fuera.style.setProperty("--i", i);
-    return { dentro, fuera, x: 0, y: 0 };
-  });
-  $("gigante").replaceChildren(...letras.map((l) => l.fuera));
+  const letras = [...document.querySelectorAll("#gigante .letra")].map((fuera) => ({ fuera, dentro: fuera.firstElementChild, x: 0, y: 0 }));
 
   const svg = (html) => { const n = document.createElementNS("http://www.w3.org/2000/svg", "g"); n.innerHTML = html; return n; };
   let mosaico = "";
@@ -346,12 +353,17 @@
     ancho = r.width; alto = r.height;
     luces.width = ancho * dpr; luces.height = alto * dpr;
     pincel.setTransform(dpr, 0, 0, dpr, 0, 0);
-    letras.forEach((l) => { l.x = l.fuera.offsetLeft + l.fuera.offsetWidth / 2; l.y = $("gigante").offsetTop + l.fuera.offsetTop + l.fuera.offsetHeight / 2; });
+    const dibujo = $("gigante").getBoundingClientRect(), escala = dibujo.width / 517;
+    letras.forEach((l) => {
+      const c = l.fuera.getBBox();
+      l.x = dibujo.left - r.left + (c.x + c.width / 2) * escala;
+      l.y = dibujo.top - r.top + (c.y + c.height / 2) * escala;
+    });
   }
   function bailar(ms) {
     fotograma = 0;
     if (!enPortada || document.hidden || quieto.matches) return;
-    const t = ms / 1000, noche = raiz.dataset.modo === "noche", fuerza = ancho / 100;
+    const t = ms / 1000, noche = raiz.dataset.modo === "noche", fuerza = 4;
     letras.forEach((l, i) => {
       let y = Math.sin(t * (noche ? 5.6 : 2.2) - i * .55) * fuerza * (noche ? .75 : .45), giro = Math.sin(t * 1.7 + i) * (noche ? 4 : 2);
       if (raton) {
