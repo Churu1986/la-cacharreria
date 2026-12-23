@@ -48,6 +48,8 @@ window.CONTENIDO = {
   // Las seis botellas de la portada y de la barra, en orden. Sin imagen sale un dibujo propio.
   // Para usar la botella de la marca, sube su foto oficial con fondo transparente
   // y pon la ruta: imagen: "img/botellas/seagrams.webp"
+  // Si la foto tiene licencia libre, el crédito es obligatorio y sale en el pie:
+  // credito: { autor: "…", licencia: "CC BY-SA 4.0", enlace: "https://creativecommons.org/…", fuente: "https://…" }
   botellas: [
     { marca: "Seagram's", imagen: "" },
     { marca: "Barceló", imagen: "" },

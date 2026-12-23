@@ -214,6 +214,9 @@ button { cursor: pointer; }
 .redes { padding: 90px 0; }
 .redes-lista { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
 .pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 30px 20px; background: #170D08; color: var(--crema); }
+.creditos { flex-basis: 100%; }
+.creditos summary { cursor: pointer; min-height: 44px; line-height: 44px; }
+.creditos ul { margin: 0; padding-left: 20px; }
 .pie a { color: inherit; font-weight: 600; }
 
 /* Lo que aparece al bajar */

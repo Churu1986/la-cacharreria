@@ -252,6 +252,11 @@
   };
   function saltar(n) { n.classList.remove("golpe"); void n.offsetWidth; n.classList.add("golpe"); }
 
+  C.botellas.filter((b) => b.imagen && b.credito).forEach(({ marca, credito: c }) => {
+    const enlace = (href, texto) => el("a", { href, textContent: texto, target: "_blank", rel: "noopener" });
+    $("creditos").hidden = false;
+    $("creditos").querySelector("ul").append(el("li", {}, `${marca}: foto de ${c.autor}, `, enlace(c.fuente, "original"), ", ", enlace(c.enlace, c.licencia), ". Fondo recortado."));
+  });
   $("marcas").textContent = C.botellas.map((b) => b.marca).join(" · ");
   const PASOS = 8;
   let patron = [[1, 0, 0, 0, 1, 0, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1]];
