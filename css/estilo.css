@@ -97,6 +97,8 @@ button { cursor: pointer; }
 @keyframes saluda-i { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(-35deg); } }
 @keyframes saluda-d { 0%, 100% { transform: rotate(-35deg); } 50% { transform: rotate(22deg); } }
 @keyframes pisar { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-9px); } }
+.sobria :is(.parpados, .boca, .brazo-i, .brazo-d, .pie-i, .pie-d) { display: none; }
+.sobria .cuerpo:has(image) { transform-origin: 70px 172px; }
 .parpados { transform-box: fill-box; transform-origin: center; animation: parpadeo 4.5s calc(var(--i) * -.9s) infinite; }
 @keyframes parpadeo { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
 

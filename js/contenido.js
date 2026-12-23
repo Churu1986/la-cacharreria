@@ -52,11 +52,16 @@ window.CONTENIDO = {
   // credito: { autor: "…", licencia: "CC BY-SA 4.0", enlace: "https://creativecommons.org/…", fuente: "https://…" }
   botellas: [
     { marca: "Seagram's", imagen: "" },
-    { marca: "Barceló", imagen: "" },
-    { marca: "Ballantine's", imagen: "" },
-    { marca: "Absolut", imagen: "" },
-    { marca: "Beefeater", imagen: "" },
-    { marca: "Havana Club", imagen: "" },
+    { marca: "Barceló", imagen: "img/botellas/barcelo.webp",
+      credito: { autor: "Olecrab", licencia: "CC BY-SA 3.0", enlace: "https://creativecommons.org/licenses/by-sa/3.0/", fuente: "https://commons.wikimedia.org/wiki/File:Ron_Barcel%C3%B3_A%C3%B1ejo.png" } },
+    { marca: "Ballantine's", imagen: "img/botellas/ballantines.webp",
+      credito: { autor: "Jacek Halicki", licencia: "CC BY-SA 4.0", enlace: "https://creativecommons.org/licenses/by-sa/4.0/", fuente: "https://commons.wikimedia.org/wiki/File:2017_Ballantine%27s_Finest.jpg" } },
+    { marca: "Absolut", imagen: "img/botellas/absolut.webp",
+      credito: { autor: "Franklin Rainier", licencia: "dominio público", enlace: "https://creativecommons.org/publicdomain/mark/1.0/", fuente: "https://commons.wikimedia.org/wiki/File:A_bottle_of_Absolut_Vodka.jpg" } },
+    { marca: "Beefeater", imagen: "img/botellas/beefeater.webp",
+      credito: { autor: "WestportWiki", licencia: "CC BY-SA 3.0", enlace: "https://creativecommons.org/licenses/by-sa/3.0/", fuente: "https://commons.wikimedia.org/wiki/File:Beefeater_Gin.jpg" } },
+    { marca: "Havana Club", imagen: "img/botellas/havana.webp",
+      credito: { autor: "Jacek Halicki", licencia: "CC BY-SA 4.0", enlace: "https://creativecommons.org/licenses/by-sa/4.0/", fuente: "https://commons.wikimedia.org/wiki/File:2023_Havana_Club_A%C3%B1ejo_7_A%C3%B1os_(3).jpg" } },
   ],
 
   // Enlaces de la sección "Para llevar". Sin url, salen como pendientes.

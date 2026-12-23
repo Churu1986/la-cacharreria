@@ -30,6 +30,7 @@ HTML, CSS y JavaScript sin compilación: sirve la carpeta con cualquier servidor
 
 - **Contenido:** todo se edita en `js/contenido.js`. Lo que esté vacío sale marcado como pendiente.
 - **Imágenes:** `img/` contiene copias reducidas y recortes de `carteles/`. El logo (`img/logo.svg`) está vectorizado a partir de un cartel; si aparece el archivo original, sustitúyelo.
+- **Botellas:** las fotos de `img/botellas/` vienen de Wikimedia Commons, recortadas. Autor y licencia de cada una están en `js/contenido.js` y salen en el pie; no quites esos créditos.
 - **Antes de publicar:** confirma los eventos, y quita la línea `noindex` de `index.html`.
 
 La estructura toma como referencia javimorenodj.com; el diseño, los dibujos y los sonidos son propios. Las tipografías (Gloock y Jost) tienen licencia OFL, incluida en `fonts/`.

@@ -248,14 +248,14 @@
     return `<svg class="personaje" viewBox="0 0 140 176" aria-hidden="true">
       <g class="pie-i"><path d="M54 134v32H40" fill="none" ${trazo.replace('"5"', '"6"')}/></g><g class="pie-d"><path d="M86 134v32h14" fill="none" ${trazo.replace('"5"', '"6"')}/></g>
       <g class="cuerpo"><path class="brazo-i" d="M34 98Q14 96 8 76" fill="none" ${trazo.replace('"5"', '"6"')}/><path class="brazo-d" d="M106 98q20-2 26-22" fill="none" ${trazo.replace('"5"', '"6"')}/>
-      ${c.svg}<g class="parpados">${ojo(x - 12)}${ojo(x + 12)}</g><path d="M${x - 8} ${y + 14}q8 9 16 0" fill="none" stroke="#2B150A" stroke-width="4" stroke-linecap="round"/></g></svg>`;
+      ${c.svg}<g class="parpados">${ojo(x - 12)}${ojo(x + 12)}</g><path class="boca" d="M${x - 8} ${y + 14}q8 9 16 0" fill="none" stroke="#2B150A" stroke-width="4" stroke-linecap="round"/></g></svg>`;
   };
   function saltar(n) { n.classList.remove("golpe"); void n.offsetWidth; n.classList.add("golpe"); }
 
   C.botellas.filter((b) => b.imagen && b.credito).forEach(({ marca, credito: c }) => {
     const enlace = (href, texto) => el("a", { href, textContent: texto, target: "_blank", rel: "noopener" });
     $("creditos").hidden = false;
-    $("creditos").querySelector("ul").append(el("li", {}, `${marca}: foto de ${c.autor}, `, enlace(c.fuente, "original"), ", ", enlace(c.enlace, c.licencia), ". Fondo recortado."));
+    $("creditos").querySelector("ul").append(el("li", {}, `${marca}: foto de ${c.autor}, `, enlace(c.fuente, "original"), ", ", enlace(c.enlace, c.licencia), ". Recortada, con la misma licencia."));
   });
   $("marcas").textContent = C.botellas.map((b) => b.marca).join(" · ");
   const PASOS = 8;
@@ -266,6 +266,10 @@
       const b = el("button", { type: "button", className: "objeto", innerHTML: dibujar(c) });
       b.style.setProperty("--i", f);
       const { marca, imagen } = C.botellas[f] || {};
+      if (C.botellas.some((o) => o.imagen)) { // junto a fotos reales, sin cara, brazos ni pies
+        b.classList.add("sobria");
+        if (!imagen) b.querySelector("svg").setAttribute("viewBox", "0 -38 140 176");
+      }
       if (imagen) { // foto oficial: se mueve entera, sin cara ni retoques
         const foto = document.createElementNS("http://www.w3.org/2000/svg", "image");
         Object.entries({ href: imagen, x: 15, y: 0, width: 110, height: 172, preserveAspectRatio: "xMidYMax meet" }).forEach(([k, v]) => foto.setAttribute(k, v));
