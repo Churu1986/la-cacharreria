@@ -29,7 +29,7 @@ Los logotipos, fotografías e imágenes de terceros conservan los derechos de su
 HTML, CSS y JavaScript sin compilación: sirve la carpeta con cualquier servidor estático, por ejemplo `python3 -m http.server`.
 
 - **Contenido:** todo se edita en `js/contenido.js`. Lo que esté vacío sale marcado como pendiente.
-- **Imágenes:** `img/` contiene copias reducidas y recortes de `carteles/`. El logo está extraído de un cartel; conviene sustituirlo por el original.
-- **Antes de publicar:** confirma eventos y horario, y quita la línea `noindex` de `index.html`.
+- **Imágenes:** `img/` contiene copias reducidas y recortes de `carteles/`. El logo (`img/logo.svg`) está vectorizado a partir de un cartel; si aparece el archivo original, sustitúyelo.
+- **Antes de publicar:** confirma los eventos, y quita la línea `noindex` de `index.html`.
 
 La estructura toma como referencia javimorenodj.com; el diseño, los dibujos y los sonidos son propios. Las tipografías (Gloock y Jost) tienen licencia OFL, incluida en `fonts/`.

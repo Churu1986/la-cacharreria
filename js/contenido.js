@@ -37,8 +37,11 @@ window.CONTENIDO = {
   local: {
     direccion: "Calle Rioja, 4, Jaén",
     mapa: "https://www.google.com/maps/search/?api=1&query=Calle+Rioja+4+Jaén",
-    horario: [{ dias: "Todos los días", horas: "desde las 16:00" }],
-    cierre: "", // Ejemplo: "Hasta las 03:00; viernes y sábado, hasta las 04:00"
+    abre: 16,
+    cierra: [3, 3, 3, 3, 3, 4, 4], // hora de cierre de domingo a sábado, ya de madrugada
+    ampliacion: { desde: "2026-12-22", hasta: "2027-01-08", horas: 2 }, // null si no hay
+    // Días con horario propio: el rótulo de abierto o cerrado no aparece y remite a los eventos.
+    diasEspeciales: ["2026-12-24", "2026-12-31"],
     carta: "", // enlace a la carta, puede ser un PDF
   },
 
@@ -52,5 +55,5 @@ window.CONTENIDO = {
     instagram: "lacacharreriapub",
   },
 
-  redes: [{ nombre: "Instagram", url: "https://www.instagram.com/lacacharreriapub/" }],
+  redes: [{ nombre: "Instagram: @lacacharreriapub", url: "https://www.instagram.com/lacacharreriapub/" }],
 };
