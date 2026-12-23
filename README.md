@@ -1,9 +1,35 @@
-# la-cacharreria
+# La Cacharrería Pub · Jaén
 
-Web de La Cacharrería. HTML, CSS y JavaScript sin compilación: sirve la carpeta con cualquier servidor estático, por ejemplo `python3 -m http.server`.
+Archivo gráfico público de referencia para La Cacharrería: identidad visual, carteles, imágenes de ambiente y campañas de comunicación.
 
-- **Contenido:** todo se edita en `js/contenido.js` (presentación, fotos, eventos, dirección, horario, carta, contacto y redes). Lo que esté vacío sale marcado como pendiente.
-- **Fotos:** van en `img/` y se enlazan desde `js/contenido.js`.
-- **Antes de publicar:** quita la línea `noindex` de `index.html`.
+- **Local:** La Cacharrería Pub.
+- **Ubicación:** Calle Rioja, 4 · Jaén, España.
+- **Instagram:** [@lacacharreriapub](https://www.instagram.com/lacacharreriapub/).
+- **Concepto de marca:** el tardeo y la noche del Boulevard.
 
-El diseño, el botijo, los dibujos y los sonidos son propios. La estructura toma como referencia javimorenodj.com. Las tipografías (Bagel Fat One y Familjen Grotesk) tienen licencia OFL, incluida en `fonts/`.
+## Material gráfico
+
+| Colección | Contenido |
+|---|---|
+| [Diarios](carteles/diarios/) | Tardeo, días de la semana, fin de semana y noche |
+| [Horarios](carteles/horarios/) | Carteles de apertura y horarios especiales |
+| [Navidad 2026](carteles/navidad-2026/) | Tardebuena, Nochebuena, Nochevieja y diseños navideños |
+| [Programación](carteles/programacion/) | Ejemplos de programación semanal |
+| [Obrigado](carteles/obrigado/) | Fiesta temática y especial de Navidad |
+| [Conciertos](carteles/conciertos/) | Cartelería de música en directo |
+| [Empleo](carteles/empleo/) | Ejemplo de anuncio público de selección |
+| [Guía visual](marca/GUIA-VISUAL.md) | Referencias para futuras piezas |
+
+Las piezas son un archivo de campañas y ejemplos de diseño. Las fechas, horarios y promociones de cada cartel corresponden a su campaña; no deben interpretarse automáticamente como vigentes. Consulta el perfil oficial para la información actual.
+
+Los logotipos, fotografías e imágenes de terceros conservan los derechos de sus respectivos titulares. Este repositorio no concede licencias de reutilización de marcas o material de terceros.
+
+## Web
+
+HTML, CSS y JavaScript sin compilación: sirve la carpeta con cualquier servidor estático, por ejemplo `python3 -m http.server`.
+
+- **Contenido:** todo se edita en `js/contenido.js`. Lo que esté vacío sale marcado como pendiente.
+- **Imágenes:** `img/` contiene copias reducidas y recortes de `carteles/`. El logo está extraído de un cartel; conviene sustituirlo por el original.
+- **Antes de publicar:** confirma eventos y horario, y quita la línea `noindex` de `index.html`.
+
+La estructura toma como referencia javimorenodj.com; el diseño, los dibujos y los sonidos son propios. Las tipografías (Gloock y Jost) tienen licencia OFL, incluida en `fonts/`.

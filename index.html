@@ -1,64 +1,58 @@
 <!doctype html>
-<html lang="es" data-modo="loza">
+<html lang="es" data-modo="tardeo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La Cacharrería</title>
-<meta name="claude:search" content="Web del pub La Cacharrería, de tardeo y noche, con portada ilustrada, calendario de eventos, fotos, formulario de reserva y una caja de ritmos hecha con cacharros de cocina.">
-<meta name="description" content="La Cacharrería, pub de tardeo y noche. Eventos y reservas todos los días.">
-<!-- Quitar esta línea al publicar con el material definitivo -->
+<title>La Cacharrería Pub</title>
+<meta name="claude:search" content="Web de La Cacharrería, pub de tardeo y noche. Portada con una lámpara que cambia entre tarde y noche, carteles de la semana, calendario de eventos y formulario de reserva.">
+<meta name="description" content="La Cacharrería, pub de tardeo y noche en la Calle Rioja, 4, Jaén. Eventos y reservas todos los días.">
+<!-- Quitar esta línea al publicar -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#12595A">
+<meta name="theme-color" content="#170D08">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 <a class="saltar" href="#inicio">Saltar al contenido</a>
-
-<div class="entrada" aria-hidden="true"><img src="favicon.svg" alt=""><p>Abriendo la persiana</p></div>
+<div class="entrada" aria-hidden="true"><span class="logo"></span></div>
 
 <header class="cabecera">
-  <a class="marca" href="#inicio">La Cacharrería</a>
-  <div class="modos" role="group" aria-label="Color de la página">
-    <button type="button" data-modo="loza" aria-label="Loza" aria-pressed="true"></button>
-    <button type="button" data-modo="barro" aria-label="Barro" aria-pressed="false"></button>
-    <button type="button" data-modo="esmalte" aria-label="Esmalte" aria-pressed="false"></button>
-    <button type="button" data-modo="noche" aria-label="Noche" aria-pressed="false"></button>
+  <a class="logo" href="#inicio" aria-label="La Cacharrería Pub, inicio"></a>
+  <div class="modos" role="group" aria-label="Ambiente de la página">
+    <button type="button" data-modo="tardeo" aria-pressed="true">Tardeo</button>
+    <button type="button" data-modo="noche" aria-pressed="false">Noche</button>
   </div>
 </header>
 <nav class="menu" aria-label="Secciones">
   <a href="#inicio">Inicio</a>
-  <a href="#quienes">Quiénes somos</a>
-  <a href="#carrete">Fotos</a>
+  <a href="#quienes">El pub</a>
+  <a href="#carrete">La semana</a>
   <a href="#fechas">Eventos</a>
   <a href="#local">Dónde</a>
-  <a href="#balda">La balda</a>
-  <a href="#extras">Más cacharros</a>
+  <a href="#barra">La barra</a>
+  <a href="#extras">Para llevar</a>
   <a href="#redes">Redes</a>
   <a class="fuerte" href="#contacto">Reservas</a>
 </nav>
-<div class="cinta" aria-hidden="true"><div class="cinta-tira" id="cinta"></div></div>
 
 <main>
 <section class="portada" id="inicio">
   <h1 class="gigante"><span>Cacha</span><span>rrería</span></h1>
-  <button class="botijo" id="botijo" type="button" aria-label="Haz sonar el botijo">
-    <svg viewBox="0 0 320 400" aria-hidden="true">
-      <g class="patas" fill="none" stroke="var(--linea)" stroke-width="13" stroke-linecap="round">
-        <path d="M128 306v56"/><path d="M192 306v56"/>
-      </g>
-      <path d="M86 384c0-18 18-26 50-24v24z" fill="var(--mostaza)" stroke="var(--linea)" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M234 384c0-18-18-26-50-24v24z" fill="var(--mostaza)" stroke="var(--linea)" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M116 92C116 26 204 26 204 92" fill="none" stroke="var(--linea)" stroke-width="36" stroke-linecap="round"/>
-      <path d="M116 92C116 26 204 26 204 92" fill="none" stroke="#D4502A" stroke-width="21" stroke-linecap="round"/>
-      <path d="M232 118l40-44 26 24-34 52z" fill="#D4502A" stroke="var(--linea)" stroke-width="8" stroke-linejoin="round"/>
-      <path d="M62 104l-14-30 36-12 18 36z" fill="#D4502A" stroke="var(--linea)" stroke-width="8" stroke-linejoin="round"/>
-      <path d="M160 86c74 0 122 50 122 116s-50 114-122 114S38 268 38 202 86 86 160 86z" fill="#D4502A" stroke="var(--linea)" stroke-width="8"/>
-      <path d="M41 224c70 24 168 24 238 0-4 20-12 36-24 50-58 18-132 18-190 0-12-14-20-30-24-50z" fill="#F4EFE1"/>
-      <path d="M60 254l16-14 16 18 16-14 17 17 17-15 18 16 18-16 17 15 17-17 16 14 16-18 16 14" fill="none" stroke="#12595A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-      <g class="ojos"><ellipse cx="122" cy="164" rx="22" ry="26" fill="#F4EFE1" stroke="var(--linea)" stroke-width="7"/><ellipse cx="198" cy="164" rx="22" ry="26" fill="#F4EFE1" stroke="var(--linea)" stroke-width="7"/><g id="pupilas"><circle cx="124" cy="168" r="10" fill="#1D2B2A"/><circle cx="200" cy="168" r="10" fill="#1D2B2A"/></g></g>
-      <path class="boca" d="M140 202c10 14 30 14 40 0" fill="none" stroke="#1D2B2A" stroke-width="7" stroke-linecap="round"/>
+  <button class="lampara" id="lampara" type="button" aria-label="Cambiar entre tardeo y noche">
+    <svg viewBox="0 0 300 420" aria-hidden="true">
+      <defs>
+        <linearGradient id="chapa" x1="0" x2="1"><stop offset="0" stop-color="#120D0A"/><stop offset=".3" stop-color="#4A3A30"/><stop offset=".55" stop-color="#1F1713"/><stop offset="1" stop-color="#0B0807"/></linearGradient>
+        <radialGradient id="luz"><stop offset="0" stop-color="#FFE9B0"/><stop offset=".35" stop-color="#FFB93A" stop-opacity=".75"/><stop offset="1" stop-color="#F29A12" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M150 0v150" stroke="#120D0A" stroke-width="7"/>
+      <circle class="halo" cx="150" cy="312" r="108" fill="url(#luz)"/>
+      <path d="M133 146h34l6 44h-46z" fill="url(#chapa)"/>
+      <path d="M127 188h46c62 10 104 50 112 100H15c8-50 50-90 112-100z" fill="url(#chapa)"/>
+      <ellipse cx="150" cy="288" rx="135" ry="17" fill="#0B0807"/>
+      <ellipse class="interior" cx="150" cy="289" rx="122" ry="11"/>
+      <path class="bombilla" d="M136 290h28v12c16 10 20 24 16 38-4 16-16 24-30 24s-26-8-30-24c-4-14 0-28 16-38z"/>
+      <path class="filamento" d="M138 336l6-28 6 26 6-26 6 28" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </button>
   <div class="proxima">
@@ -67,30 +61,32 @@
     <p id="pCuando"></p>
     <p class="cuenta" id="pCuenta" hidden></p>
     <div class="acciones">
-      <a class="boton" href="#fechas">Ver eventos</a>
       <button class="boton fuerte" type="button" data-pedir>Reservar</button>
+      <a class="boton" href="#fechas">Ver eventos</a>
     </div>
   </div>
+  <div class="ambiente" aria-hidden="true"><img class="de-tarde" src="img/barra.webp" alt=""><img class="de-noche" src="img/cabina.webp" alt=""></div>
 </section>
+<div class="cinta" aria-hidden="true"><div class="cinta-tira" id="cinta"></div></div>
 
 <section class="quienes" id="quienes">
   <div class="quienes-fijo">
-    <h2>Quiénes somos</h2>
+    <h2>El tardeo y la noche del Boulevard</h2>
     <p class="presentacion" id="presentacion"></p>
   </div>
 </section>
 
 <section class="carrete" id="carrete">
   <div class="carrete-fijo">
-    <h2>Del tardeo a la noche</h2>
-    <div class="carrete-pista" id="pista" tabindex="0" role="region" aria-label="Fotos"></div>
+    <h2>De lunes a domingo</h2>
+    <div class="carrete-pista" id="pista" tabindex="0" role="region" aria-label="Carteles de la semana y fotos"></div>
   </div>
 </section>
 
 <section class="fechas" id="fechas">
   <div class="ancho">
     <h2>Eventos y reservas</h2>
-    <p class="entradilla" id="calTexto"></p>
+    <p class="entradilla">Se puede reservar todos los días. Toca el tuyo en el calendario; los días en ámbar tienen evento.</p>
     <div class="fechas-rejilla">
       <div class="calendario">
         <div class="cal-cabeza">
@@ -117,9 +113,9 @@
   </div>
 </section>
 
-<section class="balda" id="balda">
+<section class="barra" id="barra">
   <div class="ancho">
-    <h2>La balda que suena</h2>
+    <h2>La barra que suena</h2>
     <p class="entradilla">Toca un cacharro para oírlo. Marca casillas y dale a tocar para montar tu propio ritmo.</p>
     <div class="objetos" id="objetos"></div>
     <div class="ritmo" id="ritmo"></div>
@@ -134,20 +130,11 @@
 
 <section class="extras" id="extras">
   <div class="ancho">
-    <h2>Más cacharros</h2>
+    <h2>Para llevar</h2>
     <div class="extras-rejilla">
-      <article class="extra" data-extra="merch">
-        <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M70 14L26 34l14 38 18-8v74h84V64l18 8 14-38-44-20q-30 26-60 0z" fill="#E9A820" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="86" r="22" fill="#D4502A" stroke="#1D2B2A" stroke-width="5"/><circle cx="93" cy="83" r="4" fill="#F4EFE1"/><circle cx="107" cy="83" r="4" fill="#F4EFE1"/></svg>
-        <h3>Merch</h3><p>Camisetas y otras cosas para llevarse puestas.</p>
-      </article>
-      <article class="extra" data-extra="pegatinas">
-        <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M44 24h82q14 0 14 14v60l-32 32H44q-14 0-14-14V38q0-14 14-14z" fill="#7FC2B1" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><path d="M140 98h-22q-10 0-10 10v22z" fill="#F4EFE1" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><path d="M58 74l14-14 14 14 14-14 14 14" fill="none" stroke="#1D2B2A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="46" r="20" fill="#D4502A" stroke="#1D2B2A" stroke-width="6"/></svg>
-        <h3>Pegatinas</h3><p>Para la nevera, la maleta o la farola.</p>
-      </article>
-      <article class="extra" data-extra="prensa">
-        <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M28 34h52l14 16h78v84H28z" fill="#12595A" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><path d="M50 22h96v70H50z" fill="#F4EFE1" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><path d="M66 42h44M66 58h64" stroke="#1D2B2A" stroke-width="6" stroke-linecap="round"/><path d="M28 74h144v60H28z" fill="#D4502A" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/></svg>
-        <h3>Press kit</h3><p>Fotos, logo y textos para prensa y artistas.</p>
-      </article>
+      <article class="extra" data-extra="merch"><h3>Merch</h3><p>La Cacharrería, puesta.</p></article>
+      <article class="extra" data-extra="pegatinas"><h3>Pegatinas</h3><p>Con el logo del pub.</p></article>
+      <article class="extra" data-extra="prensa"><h3>Press kit</h3><p>Logo, fotos y textos para artistas y prensa.</p></article>
     </div>
   </div>
 </section>
@@ -168,9 +155,9 @@
 </section>
 </main>
 
-<footer class="pie"><p class="marca">La Cacharrería</p><p>© <span id="anio"></span></p></footer>
+<footer class="pie"><span class="logo" role="img" aria-label="La Cacharrería Pub"></span><p>Calle Rioja, 4, Jaén · © <span id="anio"></span></p></footer>
 
-<div class="compadre" id="compadre" hidden><p id="compadreDice" role="status"></p><button type="button" aria-label="Haz sonar el botijo"><img src="favicon.svg" alt=""></button></div>
+<button class="boton fuerte flotante" id="flotante" type="button" data-pedir hidden>Reservar</button>
 
 <dialog class="hoja" id="hoja" aria-labelledby="hojaTitulo">
   <form method="dialog" id="formulario">
@@ -180,7 +167,7 @@
     <label>Hora <input type="time" name="hora" required></label>
     <label>Tu nombre <input name="nombre" autocomplete="name" required></label>
     <label>Cuántos sois <input type="number" name="personas" min="1" inputmode="numeric" required></label>
-    <label>Algo que debamos saber <textarea name="idea" rows="3"></textarea></label>
+    <label>Algo que debamos saber <textarea name="idea" rows="2"></textarea></label>
     <div class="acciones" id="envios"></div>
     <p class="aviso" id="aviso" role="status"></p>
   </form>

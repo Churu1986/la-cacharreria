@@ -14,20 +14,18 @@
   const aFecha = (s) => new Date(s + "T12:00:00");
   const larga = (s) => aFecha(s).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
 
-  /* ---------- Color ---------- */
+  /* ---------- Ambiente: tardeo o noche ---------- */
   const botonesModo = document.querySelectorAll(".modos button");
-  function ponerModo(modo) {
+  function ponerModo(modo, guardar) {
     raiz.dataset.modo = modo;
     botonesModo.forEach((b) => b.setAttribute("aria-pressed", b.dataset.modo === modo));
+    if (guardar) try { localStorage.setItem("ambiente", modo); } catch { /* sin almacenamiento */ }
   }
-  botonesModo.forEach((b) => b.addEventListener("click", () => {
-    ponerModo(b.dataset.modo);
-    try { localStorage.setItem("modo", b.dataset.modo); } catch { /* sin almacenamiento */ }
-  }));
-  try {
-    const guardado = localStorage.getItem("modo");
-    if ([...botonesModo].some((b) => b.dataset.modo === guardado)) ponerModo(guardado);
-  } catch { /* sin almacenamiento */ }
+  botonesModo.forEach((b) => b.addEventListener("click", () => ponerModo(b.dataset.modo, true)));
+  let guardado = null;
+  try { guardado = localStorage.getItem("ambiente"); } catch { /* sin almacenamiento */ }
+  const hora = new Date().getHours();
+  ponerModo(guardado === "tardeo" || guardado === "noche" ? guardado : hora >= 21 || hora < 7 ? "noche" : "tardeo");
 
   /* ---------- Contenido ---------- */
   const hoy = iso(new Date());
@@ -38,34 +36,35 @@
   if (siguiente) {
     $("pRotulo").textContent = siguiente.dia === hoy ? "Es hoy" : "Próximo evento";
     $("pSitio").textContent = siguiente.titulo;
-    $("pCuando").textContent = larga(siguiente.dia) + (siguiente.hora ? `, ${siguiente.hora}` : "");
+    $("pCuando").textContent = larga(siguiente.dia) + (siguiente.hora ? `, desde las ${siguiente.hora}` : "");
   } else {
     $("pSitio").textContent = "Por anunciar";
     $("pCuando").textContent = "Mientras tanto, puedes reservar cualquier día.";
   }
 
-  const frases = [C.nombre, siguiente ? `${siguiente.titulo}, ${larga(siguiente.dia)}` : "Tardeo y noche", "Reservas todos los días", "Toca el botijo", "Haz ruido en la balda"];
+  const frases = [C.nombre, siguiente ? `${siguiente.titulo}, ${larga(siguiente.dia)}` : "Tardeo y noche", "Reservas todos los días", "Calle Rioja, 4, Jaén", "Tira de la lámpara"];
   for (let i = 0; i < 8; i++) frases.forEach((f) => $("cinta").append(el("span", { textContent: f })));
 
-  const palabras = (C.presentacion || "Pendiente: aquí va el texto de presentación de La Cacharrería. Cómo es el pub, qué suena y qué se encuentra la gente cuando abrís la puerta.").split(/\s+/)
+  const palabras = (C.presentacion || "Pendiente: texto de presentación.").split(/\s+/)
     .map((p) => el("span", { textContent: p + " " }));
   $("presentacion").append(...palabras);
 
-  const fotos = C.fotos.length ? C.fotos : [1, 2, 3, 4].map((n) => ({ pendiente: n }));
-  fotos.forEach((f) => {
-    const caja = el("div", { className: "foto-caja" }, f.pendiente ? pendiente("foto " + f.pendiente) : el("img", { src: f.src, alt: f.alt || "" }));
-    const figura = el("figure", { className: "foto" }, caja);
-    if (f.pie) figura.append(el("figcaption", { textContent: f.pie }));
-    $("pista").append(figura);
-  });
+  function figura(f) {
+    const n = el("figure", { className: "foto" }, el("div", { className: "foto-caja" }, el("img", { src: f.src, alt: f.alt || "" })));
+    if (f.pie) n.append(el("figcaption", { textContent: f.pie }));
+    return n;
+  }
+  $("pista").append(...C.semana.map(figura), ...C.fotos.map(figura));
+  if (!C.fotos.length) $("pista").append(el("figure", { className: "foto pide" }, el("div", { className: "foto-caja" }, pendiente("fotos reales del local y de sus noches"))));
 
   if (proximas.length) {
     proximas.forEach((f) => {
-      const datos = el("div", {}, el("b", { textContent: f.titulo }), f.hora || "");
-      if (f.completo) datos.append(" · Completo");
-      else if (f.entradas) datos.append(" · ", el("a", { href: f.entradas, textContent: "Entradas" }));
-      const cuando = aFecha(f.dia).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
-      $("lista").append(el("div", { className: "cita" }, el("time", { dateTime: f.dia, textContent: cuando }), datos));
+      const cuando = aFecha(f.dia).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+      const datos = el("div", {}, el("time", { dateTime: f.dia, textContent: cuando }), el("b", { textContent: f.titulo }));
+      datos.append([f.hora && `Desde las ${f.hora}`, f.nota, f.completo && "Completo"].filter(Boolean).join(". "));
+      if (f.entradas && !f.completo) datos.append(" ", el("a", { href: f.entradas, textContent: "Entradas" }));
+      const imagen = f.cartel ? el("img", { src: f.cartel, alt: "", loading: "lazy" }) : el("span", { className: "cita-hueco", textContent: aFecha(f.dia).getDate(), role: "presentation" });
+      $("lista").append(el("div", { className: "cita" }, imagen, datos));
     });
   } else {
     $("lista").append(pendiente("eventos confirmados"));
@@ -74,11 +73,12 @@
   if (C.redes.length) C.redes.forEach((r) => $("redesLista").append(el("a", { className: "boton", href: r.url, textContent: r.nombre, rel: "me noopener" })));
   else $("redesLista").append(pendiente("enlaces a redes"));
 
-  const { direccion, mapa, horario, carta } = C.local;
+  const { direccion, mapa, horario, cierre, carta } = C.local;
   $("direccion").append(direccion ? el("p", { textContent: direccion }) : pendiente("dirección"));
   if (mapa) $("direccion").append(el("a", { className: "boton", href: mapa, textContent: "Cómo llegar" }));
   if (horario.length) horario.forEach((h) => $("horario").append(el("p", {}, el("b", { textContent: h.dias }), " " + h.horas)));
   else $("horario").append(pendiente("horario de apertura"));
+  $("horario").append(cierre ? el("p", { textContent: cierre }) : pendiente("hora de cierre"));
   $("carta").append(carta ? el("a", { className: "boton", href: carta, textContent: "Ver la carta" }) : pendiente("carta de copas y comida"));
 
   document.querySelectorAll("[data-extra]").forEach((a) => {
@@ -88,20 +88,21 @@
 
   if (siguiente && siguiente.dia > hoy) {
     const contar = () => {
-      const min = Math.max(0, Math.floor((new Date(siguiente.dia + "T00:00:00") - Date.now()) / 60000));
-      $("pCuenta").textContent = `Faltan ${Math.floor(min / 1440)} días, ${Math.floor(min / 60) % 24} h y ${min % 60} min`;
+      const min = Math.max(0, Math.floor((new Date(siguiente.dia + "T" + (siguiente.hora || "00:00")) - Date.now()) / 60000));
+      const dias = Math.floor(min / 1440);
+      $("pCuenta").textContent = `Faltan ${dias ? dias + (dias === 1 ? " día, " : " días, ") : ""}${Math.floor(min / 60) % 24} h y ${min % 60} min`;
     };
     $("pCuenta").hidden = false;
     contar(); setInterval(contar, 30000);
   }
 
-  const { email, whatsapp } = C.contacto;
+  const { email, whatsapp, instagram } = C.contacto;
+  const enlaceInstagram = () => el("a", { href: `https://www.instagram.com/${instagram}/`, target: "_blank", rel: "noopener", textContent: "@" + instagram });
   if (email) $("contactoDirecto").append("O escribe a ", el("a", { href: "mailto:" + email, textContent: email }));
-  else if (!whatsapp) $("contactoDirecto").append(pendiente("email o WhatsApp de contacto"));
+  else if (!whatsapp) $("contactoDirecto").append(pendiente("WhatsApp o email para reservas"));
   $("anio").textContent = new Date().getFullYear();
 
   /* ---------- Calendario ---------- */
-  $("calTexto").textContent = "Abrimos el libro de reservas todos los días. Toca el tuyo; los rellenos tienen evento.";
   const inicioMes = new Date(); inicioMes.setDate(1); inicioMes.setHours(12, 0, 0, 0);
   let mes = new Date(inicioMes);
 
@@ -114,15 +115,17 @@
     for (let n = 1; n <= total; n++) {
       const d = new Date(mes.getFullYear(), mes.getMonth(), n, 12);
       const clave = iso(d);
-      const evento = eventos.find((f) => f.dia === clave);
+      const delDia = eventos.filter((f) => f.dia === clave);
+      const evento = delDia.map((f) => f.titulo).join(" y ");
+      const completo = delDia.some((f) => f.completo);
       const clase = evento ? " evento" : "";
       let celda;
-      if (clave >= hoy && !evento?.completo && !C.diasCerrados.includes(clave)) {
-        celda = el("button", { type: "button", className: "dia pedible" + clase, textContent: n, title: evento?.titulo || "" });
-        celda.setAttribute("aria-label", `Reservar el ${larga(clave)}${evento ? ", " + evento.titulo : ""}`);
+      if (clave >= hoy && !completo && !C.diasCerrados.includes(clave)) {
+        celda = el("button", { type: "button", className: "dia pedible" + clase, textContent: n, title: evento });
+        celda.setAttribute("aria-label", `Reservar el ${larga(clave)}${evento ? ", " + evento : ""}`);
         celda.addEventListener("click", () => abrirHoja(clave));
       } else {
-        celda = el("span", { className: "dia" + clase + (clave < hoy ? " pasado" : ""), textContent: n, title: evento ? evento.titulo + (evento.completo ? ", completo" : "") : "" });
+        celda = el("span", { className: "dia" + clase + (clave < hoy ? " pasado" : ""), textContent: n, title: evento + (completo ? ", completo" : "") });
       }
       celdas.push(celda);
     }
@@ -154,8 +157,11 @@
   if (email) envios.push(["Enviar por email", () => { location.href = `mailto:${email}?subject=${encodeURIComponent("Reserva en " + C.nombre)}&body=${encodeURIComponent(mensaje())}`; }]);
   if (!envios.length) {
     envios.push(["Copiar el mensaje", async () => {
-      try { await navigator.clipboard.writeText(mensaje()); $("aviso").textContent = "Copiado. No se ha enviado: falta configurar el contacto."; }
-      catch { $("aviso").textContent = "No se ha enviado. Copia este texto: " + mensaje(); }
+      const texto = mensaje(), aviso = $("aviso");
+      let copiado = true;
+      try { await navigator.clipboard.writeText(texto); } catch { copiado = false; }
+      aviso.replaceChildren(copiado ? "Copiado, pero aún no enviado. " : "Aún no enviado. Copia este texto: " + texto + " ");
+      if (instagram) aviso.append("Pégalo en un mensaje directo a ", enlaceInstagram(), ".");
     }]);
   }
   envios.forEach(([texto, accion]) => {
@@ -197,18 +203,18 @@
     s.start(cuando); s.stop(cuando + dura);
   }
 
-  const trazo = 'stroke="#1D2B2A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+  const trazo = 'stroke="#2B150A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
   const CACHARROS = [
-    { nombre: "Olla", suena: (t) => tono(t, { de: 150, a: 42, dura: .32, vol: .8 }),
-      svg: `<path d="M14 72H4M126 72h10" ${trazo} stroke-width="10"/><path d="M16 54h108v66q0 16-16 16H32q-16 0-16-16z" fill="#12595A" ${trazo}/><path d="M12 54q58-34 116 0z" fill="#7FC2B1" ${trazo}/><circle cx="70" cy="30" r="8" fill="#E9A820" ${trazo}/>` },
-    { nombre: "Lata", suena: (t) => { ruido(t, { corte: 1400, dura: .17, vol: .5 }); tono(t, { de: 210, a: 150, dura: .1, vol: .3, tipo: "triangle" }); },
-      svg: `<path d="M34 30h72v106H34z" fill="#E9A820" ${trazo}/><path d="M34 62h72v42H34z" fill="#F4EFE1" ${trazo}/><ellipse cx="70" cy="30" rx="36" ry="9" fill="#B9C9C4" ${trazo}/><path d="M50 84h40" ${trazo}/>` },
-    { nombre: "Colador", suena: (t) => ruido(t, { corte: 7000, dura: .06, vol: .35 }),
-      svg: `<path d="M14 84h112q-4 42-34 52H48Q18 126 14 84z" fill="#B9C9C4" ${trazo}/><path d="M14 84Q6 84 4 74M126 84q8 0 10-10" fill="none" ${trazo}/><g fill="#1D2B2A"><circle cx="46" cy="102" r="4"/><circle cx="70" cy="102" r="4"/><circle cx="94" cy="102" r="4"/><circle cx="58" cy="118" r="4"/><circle cx="82" cy="118" r="4"/></g>` },
-    { nombre: "Cafetera", suena: (t) => { tono(t, { de: 830, dura: .3, vol: .16, tipo: "square" }); tono(t, { de: 1245, dura: .22, vol: .1, tipo: "square" }); },
-      svg: `<path d="M44 80l-10 56h72L96 80z" fill="#8FA39E" ${trazo}/><path d="M36 26l8 54h52l8-46 14-8z" fill="#D9E3DE" ${trazo}/><path d="M36 26h70l-34-12z" fill="#8FA39E" ${trazo}/><path d="M40 38H20v38" fill="none" stroke="#1D2B2A" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>` },
+    { nombre: "Coctelera", suena: (t) => tono(t, { de: 150, a: 42, dura: .32, vol: .8 }),
+      svg: `<path d="M44 58h52l-8 78H52z" fill="#C9BBA6" ${trazo}/><path d="M48 58q2-28 22-28t22 28z" fill="#E9DECB" ${trazo}/><path d="M60 14h20v18H60z" fill="#C9BBA6" ${trazo}/><path d="M56 76l5 46" stroke="#F8EBD3" stroke-width="6" stroke-linecap="round"/>` },
+    { nombre: "Vaso", suena: (t) => { ruido(t, { corte: 1400, dura: .17, vol: .5 }); tono(t, { de: 210, a: 150, dura: .1, vol: .3, tipo: "triangle" }); },
+      svg: `<path d="M34 90h72l-5 46H39z" fill="#F2A516"/><path d="M28 56h84l-11 80H39z" fill="none" ${trazo}/><path d="M50 78l22-6 6 22-22 6zM78 92l16-4 4 18-16 4z" fill="#F8EBD3" ${trazo} stroke-width="4"/>` },
+    { nombre: "Hielo", suena: (t) => ruido(t, { corte: 7000, dura: .06, vol: .35 }),
+      svg: `<path d="M32 82l20-22 22 18-18 22zM66 62l26-10 10 24-26 10z" fill="#F8EBD3" ${trazo}/><path d="M20 90h100l-14 46H34z" fill="#7A3412" ${trazo}/><path d="M20 90q-12 8-4 20M120 90q12 8 4 20" fill="none" ${trazo}/>` },
+    { nombre: "Copa", suena: (t) => { tono(t, { de: 830, dura: .3, vol: .16, tipo: "square" }); tono(t, { de: 1245, dura: .22, vol: .1, tipo: "square" }); },
+      svg: `<path d="M34 58h72q0 36-36 40-36-4-36-40z" fill="#F2A516"/><path d="M38 24h64q18 66-32 74-50-8-32-74z" fill="none" ${trazo}/><path d="M70 98v36M46 136h48" ${trazo}/><circle cx="98" cy="30" r="17" fill="#FFD05E" ${trazo}/><path d="M98 13v34M81 30h34" stroke="#2B150A" stroke-width="3"/>` },
     { nombre: "Botella", suena: (t) => tono(t, { de: 392, a: 380, dura: .5, vol: .4 }),
-      svg: `<path d="M58 14h24v34q22 12 22 36v40q0 12-12 12H48q-12 0-12-12V84q0-24 22-36z" fill="#6DA06F" ${trazo}/><path d="M36 88h68v28H36z" fill="#F4EFE1" ${trazo}/><path d="M56 8h28v12H56z" fill="#D4502A" ${trazo}/>` },
+      svg: `<path d="M58 14h24v34q22 12 22 36v40q0 12-12 12H48q-12 0-12-12V84q0-24 22-36z" fill="#A34714" ${trazo}/><path d="M36 86h68v32H36z" fill="#F8EBD3" ${trazo}/><path d="M56 6h28v14H56z" fill="#F2A516" ${trazo}/>` },
   ];
   function saltar(n) { n.classList.remove("golpe"); void n.offsetWidth; n.classList.add("golpe"); }
 
@@ -269,31 +275,11 @@
     pintarPatron();
   });
 
-  /* ---------- Botijo ---------- */
-  $("botijo").addEventListener("click", () => {
-    CACHARROS[Math.floor(Math.random() * CACHARROS.length)].suena(ctx().currentTime);
-    saltar($("botijo"));
-  });
-  addEventListener("pointermove", (e) => {
-    const r = $("botijo").getBoundingClientRect();
-    if (r.bottom < 0) return;
-    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .4);
-    const m = Math.hypot(dx, dy) || 1, k = Math.min(9, m / 30);
-    $("pupilas").setAttribute("transform", `translate(${dx / m * k} ${dy / m * k})`);
-  }, { passive: true });
-
-  const DICE = {
-    quienes: "Sigue bajando, que se enciende.", carrete: "Esto va de lado.", fechas: "Toca un día y reserva.",
-    local: "Aquí me encuentras.", extras: "¿Te llevas algo?", contacto: "Venga, escribe.", redes: "Nos vemos por ahí.",
-  };
-  const compadre = $("compadre"), compadreBoton = compadre.querySelector("button");
-  let callar;
-  compadreBoton.addEventListener("click", () => {
-    CACHARROS[Math.floor(Math.random() * CACHARROS.length)].suena(ctx().currentTime);
-    saltar(compadreBoton);
-    $("compadreDice").textContent = DICE[compadre.dataset.en] || "";
-    clearTimeout(callar);
-    callar = setTimeout(() => { $("compadreDice").textContent = ""; }, 3500);
+  /* ---------- Lámpara ---------- */
+  $("lampara").addEventListener("click", () => {
+    tono(ctx().currentTime, { de: 1800, a: 300, dura: .04, vol: .25, tipo: "square" });
+    saltar($("lampara"));
+    ponerModo(raiz.dataset.modo === "noche" ? "tardeo" : "noche", true);
   });
 
   /* ---------- Escenas al bajar ---------- */
@@ -319,8 +305,7 @@
   const enlaces = [...document.querySelectorAll(".menu a")];
   const vigia = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    compadre.hidden = ["inicio", "balda"].includes(e.target.id);
-    compadre.dataset.en = e.target.id;
+    $("flotante").hidden = ["inicio", "barra", "contacto", "redes"].includes(e.target.id);
     enlaces.forEach((a) => {
       if (a.hash !== "#" + e.target.id) return a.removeAttribute("aria-current");
       a.setAttribute("aria-current", "true");

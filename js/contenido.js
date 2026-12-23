@@ -3,42 +3,54 @@
 window.CONTENIDO = {
   nombre: "La Cacharrería",
 
-  // Quiénes sois, en un párrafo de 40 a 80 palabras.
-  presentacion: "",
+  presentacion: "La Cacharrería es un pub de Jaén, en la Calle Rioja. Por la tarde, el tardeo del Boulevard: madera, luz cálida y una copa sin prisa. Cuando cae la noche, bajan las luces y suben los DJ sets, los conciertos y las fiestas.",
 
-  // Fotos del carrete. Ejemplo:
-  // { src: "img/noche-1.jpg", alt: "Qué se ve en la foto", pie: "Tardeo de febrero" }
+  // Un cartel por momento de la semana, en orden.
+  semana: [
+    { src: "img/lunes.webp", alt: "Cartel del lunes", pie: "Lunes" },
+    { src: "img/martes.webp", alt: "Cartel del martes", pie: "Martes" },
+    { src: "img/miercoles.webp", alt: "Cartel del miércoles", pie: "Miércoles" },
+    { src: "img/jueves.webp", alt: "Cartel del jueves", pie: "Jueves" },
+    { src: "img/viernes-tarde.webp", alt: "Cartel del viernes tarde", pie: "Viernes tarde" },
+    { src: "img/sabado-tarde.webp", alt: "Cartel del sábado tarde", pie: "Sábado tarde" },
+    { src: "img/sabado-noche.webp", alt: "Cartel del sábado noche", pie: "Sábado noche" },
+    { src: "img/domingo-tarde.webp", alt: "Cartel del domingo tarde", pie: "Domingo tarde" },
+  ],
+
+  // Fotos reales del local y de sus noches: { src: "img/…", alt: "Qué se ve", pie: "" }
   fotos: [],
 
-  // Eventos. Ejemplo:
-  // { dia: "2027-02-13", titulo: "Nombre del evento", hora: "18:00", entradas: "https://…", completo: false }
+  // Eventos, en orden. Los pasados dejan de salir solos.
+  // { dia: "2027-02-13", titulo: "…", hora: "18:00", nota: "…", cartel: "img/…", entradas: "https://…", completo: false }
   // Con completo: true, ese día deja de admitir reservas.
-  eventos: [],
+  eventos: [
+    { dia: "2026-12-24", titulo: "Tardebuena", hora: "15:30", cartel: "img/tardebuena-fachada.webp" },
+    { dia: "2026-12-24", titulo: "Nochebuena", nota: "De 00:45 a 06:00, entrada gratuita", cartel: "img/nochebuena-entrada-gratuita.webp" },
+    { dia: "2026-12-25", titulo: "Navidad en el Boulevard", nota: "El reencuentro que merece la Navidad" },
+    { dia: "2026-12-26", titulo: "El último sábado del año", nota: "Tardeo y noche" },
+    { dia: "2026-12-31", titulo: "Nochevieja", nota: "Entradas por tramos, por mensaje directo en Instagram", cartel: "img/nochevieja-primer-tramo.webp" },
+  ],
 
   // Días sin reservas por cierre o vacaciones. Ejemplo: "2027-01-06"
   diasCerrados: [],
 
-  // Dónde estáis. Ejemplo de horario: { dias: "Lunes a jueves", horas: "16:00 a 02:00" }
   local: {
-    direccion: "",
-    mapa: "", // enlace de Google Maps
-    horario: [],
+    direccion: "Calle Rioja, 4, Jaén",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Calle+Rioja+4+Jaén",
+    horario: [{ dias: "Todos los días", horas: "desde las 16:00" }],
+    cierre: "", // Ejemplo: "Hasta las 03:00; viernes y sábado, hasta las 04:00"
     carta: "", // enlace a la carta, puede ser un PDF
   },
 
-  // Enlaces de la sección "Más cacharros". Sin url, salen como pendientes.
-  extras: {
-    merch: "",
-    pegatinas: "",
-    prensa: "",
-  },
+  // Enlaces de la sección "Para llevar". Sin url, salen como pendientes.
+  extras: { merch: "", pegatinas: "", prensa: "" },
 
-  // Sin email ni WhatsApp, el formulario solo deja copiar el mensaje.
+  // Sin email ni WhatsApp, el formulario copia el mensaje para enviarlo por Instagram.
   contacto: {
     email: "",
     whatsapp: "", // con prefijo y sin signos: 34600000000
+    instagram: "lacacharreriapub",
   },
 
-  // Ejemplo: { nombre: "Instagram", url: "https://www.instagram.com/…" }
-  redes: [],
+  redes: [{ nombre: "Instagram", url: "https://www.instagram.com/lacacharreriapub/" }],
 };
