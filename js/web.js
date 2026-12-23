@@ -31,23 +31,23 @@
 
   /* ---------- Contenido ---------- */
   const hoy = iso(new Date());
-  const fechas = [...C.fechas].sort((a, b) => a.dia.localeCompare(b.dia));
-  const proximas = fechas.filter((f) => f.dia >= hoy);
+  const eventos = [...C.eventos].sort((a, b) => a.dia.localeCompare(b.dia));
+  const proximas = eventos.filter((f) => f.dia >= hoy);
   const siguiente = proximas[0];
 
   if (siguiente) {
-    $("pRotulo").textContent = siguiente.dia === hoy ? "Es hoy" : "Próxima fecha";
-    $("pSitio").textContent = siguiente.sitio;
-    $("pCuando").textContent = `${larga(siguiente.dia)}, ${siguiente.ciudad}`;
+    $("pRotulo").textContent = siguiente.dia === hoy ? "Es hoy" : "Próximo evento";
+    $("pSitio").textContent = siguiente.titulo;
+    $("pCuando").textContent = larga(siguiente.dia) + (siguiente.hora ? `, ${siguiente.hora}` : "");
   } else {
     $("pSitio").textContent = "Por anunciar";
-    $("pCuando").textContent = "Todavía no hay ninguna fecha publicada.";
+    $("pCuando").textContent = "Mientras tanto, puedes reservar cualquier día.";
   }
 
-  const frases = [C.nombre, siguiente ? `${siguiente.sitio}, ${larga(siguiente.dia)}` : "Próxima fecha por anunciar", "Toca el botijo", "Haz ruido en la balda"];
+  const frases = [C.nombre, siguiente ? `${siguiente.titulo}, ${larga(siguiente.dia)}` : "Tardeo y noche", "Reservas todos los días", "Toca el botijo", "Haz ruido en la balda"];
   for (let i = 0; i < 8; i++) frases.forEach((f) => $("cinta").append(el("span", { textContent: f })));
 
-  const palabras = (C.presentacion || "Pendiente: aquí va el texto de presentación de La Cacharrería. Quiénes sois, de dónde salís y qué se encuentra la gente cuando abrís la puerta.").split(/\s+/)
+  const palabras = (C.presentacion || "Pendiente: aquí va el texto de presentación de La Cacharrería. Cómo es el pub, qué suena y qué se encuentra la gente cuando abrís la puerta.").split(/\s+/)
     .map((p) => el("span", { textContent: p + " " }));
   $("presentacion").append(...palabras);
 
@@ -61,18 +61,39 @@
 
   if (proximas.length) {
     proximas.forEach((f) => {
-      const datos = el("div", {}, el("b", { textContent: f.sitio }), f.ciudad);
-      if (f.agotado) datos.append(" · Agotado");
+      const datos = el("div", {}, el("b", { textContent: f.titulo }), f.hora || "");
+      if (f.completo) datos.append(" · Completo");
       else if (f.entradas) datos.append(" · ", el("a", { href: f.entradas, textContent: "Entradas" }));
       const cuando = aFecha(f.dia).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
       $("lista").append(el("div", { className: "cita" }, el("time", { dateTime: f.dia, textContent: cuando }), datos));
     });
   } else {
-    $("lista").append(pendiente("fechas confirmadas"));
+    $("lista").append(pendiente("eventos confirmados"));
   }
 
   if (C.redes.length) C.redes.forEach((r) => $("redesLista").append(el("a", { className: "boton", href: r.url, textContent: r.nombre, rel: "me noopener" })));
   else $("redesLista").append(pendiente("enlaces a redes"));
+
+  const { direccion, mapa, horario, carta } = C.local;
+  $("direccion").append(direccion ? el("p", { textContent: direccion }) : pendiente("dirección"));
+  if (mapa) $("direccion").append(el("a", { className: "boton", href: mapa, textContent: "Cómo llegar" }));
+  if (horario.length) horario.forEach((h) => $("horario").append(el("p", {}, el("b", { textContent: h.dias }), " " + h.horas)));
+  else $("horario").append(pendiente("horario de apertura"));
+  $("carta").append(carta ? el("a", { className: "boton", href: carta, textContent: "Ver la carta" }) : pendiente("carta de copas y comida"));
+
+  document.querySelectorAll("[data-extra]").forEach((a) => {
+    const url = C.extras[a.dataset.extra];
+    a.append(url ? el("a", { className: "boton", href: url, textContent: "Ver " + a.querySelector("h3").textContent.toLowerCase() }) : pendiente("enlace"));
+  });
+
+  if (siguiente && siguiente.dia > hoy) {
+    const contar = () => {
+      const min = Math.max(0, Math.floor((new Date(siguiente.dia + "T00:00:00") - Date.now()) / 60000));
+      $("pCuenta").textContent = `Faltan ${Math.floor(min / 1440)} días, ${Math.floor(min / 60) % 24} h y ${min % 60} min`;
+    };
+    $("pCuenta").hidden = false;
+    contar(); setInterval(contar, 30000);
+  }
 
   const { email, whatsapp } = C.contacto;
   if (email) $("contactoDirecto").append("O escribe a ", el("a", { href: "mailto:" + email, textContent: email }));
@@ -80,7 +101,7 @@
   $("anio").textContent = new Date().getFullYear();
 
   /* ---------- Calendario ---------- */
-  $("calTexto").textContent = "Los días rellenos ya tienen plan. Los que llevan un círculo se pueden pedir: toca uno y cuéntanos.";
+  $("calTexto").textContent = "Abrimos el libro de reservas todos los días. Toca el tuyo; los rellenos tienen evento.";
   const inicioMes = new Date(); inicioMes.setDate(1); inicioMes.setHours(12, 0, 0, 0);
   let mes = new Date(inicioMes);
 
@@ -93,16 +114,15 @@
     for (let n = 1; n <= total; n++) {
       const d = new Date(mes.getFullYear(), mes.getMonth(), n, 12);
       const clave = iso(d);
-      const cita = fechas.find((f) => f.dia === clave);
+      const evento = eventos.find((f) => f.dia === clave);
+      const clase = evento ? " evento" : "";
       let celda;
-      if (cita) {
-        celda = el("span", { className: "dia cerrado", textContent: n, title: `${cita.sitio}, ${cita.ciudad}` });
-      } else if (clave > hoy && C.diasQueSePiden.includes(d.getDay())) {
-        celda = el("button", { type: "button", className: "dia pedible", textContent: n });
-        celda.setAttribute("aria-label", "Pedir el " + larga(clave));
+      if (clave >= hoy && !evento?.completo && !C.diasCerrados.includes(clave)) {
+        celda = el("button", { type: "button", className: "dia pedible" + clase, textContent: n, title: evento?.titulo || "" });
+        celda.setAttribute("aria-label", `Reservar el ${larga(clave)}${evento ? ", " + evento.titulo : ""}`);
         celda.addEventListener("click", () => abrirHoja(clave));
       } else {
-        celda = el("span", { className: "dia" + (clave < hoy ? " pasado" : ""), textContent: n });
+        celda = el("span", { className: "dia" + clase + (clave < hoy ? " pasado" : ""), textContent: n, title: evento ? evento.titulo + (evento.completo ? ", completo" : "") : "" });
       }
       celdas.push(celda);
     }
@@ -113,7 +133,7 @@
   $("mesDespues").addEventListener("click", () => moverMes(1));
   pintarMes();
 
-  /* ---------- Pedir fecha ---------- */
+  /* ---------- Reservar ---------- */
   const hoja = $("hoja"), formulario = $("formulario");
   formulario.dia.min = hoy;
   function abrirHoja(dia) {
@@ -127,11 +147,11 @@
 
   function mensaje() {
     const v = formulario;
-    return `Hola, soy ${v.nombre.value}. Quiero pedir el ${larga(v.dia.value)} en ${v.sitio.value}.` + (v.idea.value ? `\n\n${v.idea.value}` : "");
+    return `Hola, soy ${v.nombre.value}. Quiero reservar el ${larga(v.dia.value)} a las ${v.hora.value} para ${v.personas.value}.` + (v.idea.value ? `\n\n${v.idea.value}` : "");
   }
   const envios = [];
   if (whatsapp) envios.push(["Enviar por WhatsApp", () => open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje())}`, "_blank", "noopener")]);
-  if (email) envios.push(["Enviar por email", () => { location.href = `mailto:${email}?subject=${encodeURIComponent("Fecha para " + C.nombre)}&body=${encodeURIComponent(mensaje())}`; }]);
+  if (email) envios.push(["Enviar por email", () => { location.href = `mailto:${email}?subject=${encodeURIComponent("Reserva en " + C.nombre)}&body=${encodeURIComponent(mensaje())}`; }]);
   if (!envios.length) {
     envios.push(["Copiar el mensaje", async () => {
       try { await navigator.clipboard.writeText(mensaje()); $("aviso").textContent = "Copiado. No se ha enviado: falta configurar el contacto."; }
@@ -262,6 +282,20 @@
     $("pupilas").setAttribute("transform", `translate(${dx / m * k} ${dy / m * k})`);
   }, { passive: true });
 
+  const DICE = {
+    quienes: "Sigue bajando, que se enciende.", carrete: "Esto va de lado.", fechas: "Toca un día y reserva.",
+    local: "Aquí me encuentras.", extras: "¿Te llevas algo?", contacto: "Venga, escribe.", redes: "Nos vemos por ahí.",
+  };
+  const compadre = $("compadre"), compadreBoton = compadre.querySelector("button");
+  let callar;
+  compadreBoton.addEventListener("click", () => {
+    CACHARROS[Math.floor(Math.random() * CACHARROS.length)].suena(ctx().currentTime);
+    saltar(compadreBoton);
+    $("compadreDice").textContent = DICE[compadre.dataset.en] || "";
+    clearTimeout(callar);
+    callar = setTimeout(() => { $("compadreDice").textContent = ""; }, 3500);
+  });
+
   /* ---------- Escenas al bajar ---------- */
   const avance = (s) => {
     const r = s.getBoundingClientRect(), recorrido = r.height - innerHeight;
@@ -285,6 +319,8 @@
   const enlaces = [...document.querySelectorAll(".menu a")];
   const vigia = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
+    compadre.hidden = ["inicio", "balda"].includes(e.target.id);
+    compadre.dataset.en = e.target.id;
     enlaces.forEach((a) => {
       if (a.hash !== "#" + e.target.id) return a.removeAttribute("aria-current");
       a.setAttribute("aria-current", "true");

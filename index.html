@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La Cacharrería</title>
-<meta name="claude:search" content="Web de La Cacharrería con portada ilustrada, calendario de fechas, fotos, formulario para pedir fecha y una caja de ritmos hecha con cacharros de cocina.">
-<meta name="description" content="Fechas, contacto y ruido de La Cacharrería.">
+<meta name="claude:search" content="Web del pub La Cacharrería, de tardeo y noche, con portada ilustrada, calendario de eventos, fotos, formulario de reserva y una caja de ritmos hecha con cacharros de cocina.">
+<meta name="description" content="La Cacharrería, pub de tardeo y noche. Eventos y reservas todos los días.">
 <!-- Quitar esta línea al publicar con el material definitivo -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12595A">
@@ -15,6 +15,8 @@
 </head>
 <body>
 <a class="saltar" href="#inicio">Saltar al contenido</a>
+
+<div class="entrada" aria-hidden="true"><img src="favicon.svg" alt=""><p>Abriendo la persiana</p></div>
 
 <header class="cabecera">
   <a class="marca" href="#inicio">La Cacharrería</a>
@@ -29,10 +31,12 @@
   <a href="#inicio">Inicio</a>
   <a href="#quienes">Quiénes somos</a>
   <a href="#carrete">Fotos</a>
-  <a href="#fechas">Fechas</a>
+  <a href="#fechas">Eventos</a>
+  <a href="#local">Dónde</a>
   <a href="#balda">La balda</a>
+  <a href="#extras">Más cacharros</a>
   <a href="#redes">Redes</a>
-  <a class="fuerte" href="#contacto">Contacto</a>
+  <a class="fuerte" href="#contacto">Reservas</a>
 </nav>
 <div class="cinta" aria-hidden="true"><div class="cinta-tira" id="cinta"></div></div>
 
@@ -58,12 +62,13 @@
     </svg>
   </button>
   <div class="proxima">
-    <p class="proxima-rotulo" id="pRotulo">Próxima fecha</p>
+    <p class="proxima-rotulo" id="pRotulo">Próximo evento</p>
     <p class="proxima-sitio" id="pSitio"></p>
     <p id="pCuando"></p>
+    <p class="cuenta" id="pCuenta" hidden></p>
     <div class="acciones">
-      <a class="boton" href="#fechas">Ver fechas</a>
-      <button class="boton fuerte" type="button" data-pedir>Pedir una fecha</button>
+      <a class="boton" href="#fechas">Ver eventos</a>
+      <button class="boton fuerte" type="button" data-pedir>Reservar</button>
     </div>
   </div>
 </section>
@@ -77,14 +82,14 @@
 
 <section class="carrete" id="carrete">
   <div class="carrete-fijo">
-    <h2>Lo que pasa cuando abrimos</h2>
+    <h2>Del tardeo a la noche</h2>
     <div class="carrete-pista" id="pista" tabindex="0" role="region" aria-label="Fotos"></div>
   </div>
 </section>
 
 <section class="fechas" id="fechas">
   <div class="ancho">
-    <h2>El calendario</h2>
+    <h2>Eventos y reservas</h2>
     <p class="entradilla" id="calTexto"></p>
     <div class="fechas-rejilla">
       <div class="calendario">
@@ -96,7 +101,18 @@
         <div class="cal-semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
         <div class="cal-dias" id="dias"></div>
       </div>
-      <div class="lista"><h3>Próximas</h3><div id="lista"></div></div>
+      <div class="lista"><h3>Próximos eventos</h3><div id="lista"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="ancho">
+    <h2>Pásate por el pub</h2>
+    <div class="local-rejilla">
+      <div><h3>Dónde</h3><div id="direccion"></div></div>
+      <div><h3>Horario</h3><div id="horario"></div></div>
+      <div><h3>Carta</h3><div id="carta"></div></div>
     </div>
   </div>
 </section>
@@ -116,12 +132,32 @@
   </div>
 </section>
 
+<section class="extras" id="extras">
+  <div class="ancho">
+    <h2>Más cacharros</h2>
+    <div class="extras-rejilla">
+      <article class="extra" data-extra="merch">
+        <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M70 14L26 34l14 38 18-8v74h84V64l18 8 14-38-44-20q-30 26-60 0z" fill="#E9A820" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="86" r="22" fill="#D4502A" stroke="#1D2B2A" stroke-width="5"/><circle cx="93" cy="83" r="4" fill="#F4EFE1"/><circle cx="107" cy="83" r="4" fill="#F4EFE1"/></svg>
+        <h3>Merch</h3><p>Camisetas y otras cosas para llevarse puestas.</p>
+      </article>
+      <article class="extra" data-extra="pegatinas">
+        <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M44 24h82q14 0 14 14v60l-32 32H44q-14 0-14-14V38q0-14 14-14z" fill="#7FC2B1" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><path d="M140 98h-22q-10 0-10 10v22z" fill="#F4EFE1" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><path d="M58 74l14-14 14 14 14-14 14 14" fill="none" stroke="#1D2B2A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="46" r="20" fill="#D4502A" stroke="#1D2B2A" stroke-width="6"/></svg>
+        <h3>Pegatinas</h3><p>Para la nevera, la maleta o la farola.</p>
+      </article>
+      <article class="extra" data-extra="prensa">
+        <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M28 34h52l14 16h78v84H28z" fill="#12595A" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><path d="M50 22h96v70H50z" fill="#F4EFE1" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/><path d="M66 42h44M66 58h64" stroke="#1D2B2A" stroke-width="6" stroke-linecap="round"/><path d="M28 74h144v60H28z" fill="#D4502A" stroke="#1D2B2A" stroke-width="6" stroke-linejoin="round"/></svg>
+        <h3>Press kit</h3><p>Fotos, logo y textos para prensa y artistas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="contacto" id="contacto">
   <div class="ancho contacto-rejilla">
-    <h2>¿Montamos una?</h2>
+    <h2>¿Te guardamos sitio?</h2>
     <div>
-      <p>Cuéntanos el día, el sitio y qué tienes en la cabeza.</p>
-      <button class="boton fuerte" type="button" data-pedir>Pedir una fecha</button>
+      <p>Reservas todos los días, también viernes, sábado y domingo.</p>
+      <button class="boton fuerte" type="button" data-pedir>Reservar</button>
       <p id="contactoDirecto"></p>
     </div>
   </div>
@@ -134,14 +170,17 @@
 
 <footer class="pie"><p class="marca">La Cacharrería</p><p>© <span id="anio"></span></p></footer>
 
+<div class="compadre" id="compadre" hidden><p id="compadreDice" role="status"></p><button type="button" aria-label="Haz sonar el botijo"><img src="favicon.svg" alt=""></button></div>
+
 <dialog class="hoja" id="hoja" aria-labelledby="hojaTitulo">
   <form method="dialog" id="formulario">
     <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">×</button>
-    <h2 id="hojaTitulo">Pedir una fecha</h2>
+    <h2 id="hojaTitulo">Reservar</h2>
     <label>Día <input type="date" name="dia" required></label>
+    <label>Hora <input type="time" name="hora" required></label>
     <label>Tu nombre <input name="nombre" autocomplete="name" required></label>
-    <label>Sitio y ciudad <input name="sitio" required></label>
-    <label>Qué quieres montar <textarea name="idea" rows="3"></textarea></label>
+    <label>Cuántos sois <input type="number" name="personas" min="1" inputmode="numeric" required></label>
+    <label>Algo que debamos saber <textarea name="idea" rows="3"></textarea></label>
     <div class="acciones" id="envios"></div>
     <p class="aviso" id="aviso" role="status"></p>
   </form>
